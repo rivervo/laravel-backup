@@ -1,0 +1,9 @@
+{% extends "laravel::mail.message" %}
+
+{% block content %}
+    <h1>{{ greeting }}</h1>
+{% for line in lines %}
+    <p>{{ line }}</p>
+{% endfor %}
+    <p>Regards,<br>{{ app_name }}</p>
+{% endblock %}

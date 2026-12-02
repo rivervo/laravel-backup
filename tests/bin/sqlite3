@@ -1,0 +1,7 @@
+#!/bin/sh
+# A stand-in for the sqlite3 binary in images without it: prints a dump of the database it's given.
+cat > /dev/null
+echo "BEGIN TRANSACTION;"
+echo "CREATE TABLE test_models (id integer primary key, name varchar);"
+echo "-- $2"
+echo "COMMIT;"
