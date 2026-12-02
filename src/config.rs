@@ -208,7 +208,8 @@ pub struct SourceFilesConfig {
     pub include: Option<Vec<PathBuf>>,
     /// These directories and files will be excluded from the backup. Directories used by the
     /// backup process are excluded automatically. A path may contain `*` wildcards. `None` means
-    /// `vendor`, `node_modules`, and `storage/framework` in the base path, as in the PHP package.
+    /// `vendor`, `node_modules`, and `storage/framework` in the base path, as in the PHP package, plus
+    /// `target` (Cargo's build output — the Rust counterpart of `vendor`).
     pub exclude: Option<Vec<PathBuf>>,
     /// Determines if symlinks should be followed.
     pub follow_links: bool,
@@ -234,6 +235,7 @@ impl SourceFilesConfig {
             vec![
                 app.base_path.join("vendor"),
                 app.base_path.join("node_modules"),
+                app.base_path.join("target"),
                 app.storage_path("framework"),
             ]
         })

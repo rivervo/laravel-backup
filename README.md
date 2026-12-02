@@ -84,7 +84,7 @@ Application::configure()
     })
 ```
 
-`include` and `exclude` default to the base path, and to `vendor`, `node_modules`, and `storage/framework` in it, as in the PHP package. `temporary_directory` defaults to `storage/app/backup-temp`. `Config::validate` checks what the PHP config classes check (tries, compression level, email addresses); every command runs it first.
+`include` and `exclude` default to the base path, and to `vendor`, `node_modules`, and `storage/framework` in it, as in the PHP package, plus `target` (Cargo's build output, which can take gigabytes). `temporary_directory` defaults to `storage/app/backup-temp`. `Config::validate` checks what the PHP config classes check (tries, compression level, email addresses); every command runs it first.
 
 ## Taking backups
 
