@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.1.2 — 2026-12-02
+
+- The MongoDB password goes to `mongodump` in a `--config` file instead of the command line, where other users of the machine could read it. This is stricter than spatie/db-dumper, which puts it on the command line. `mongodb_dump_command` still returns the PHP command line.
+
 ## 0.1.1 — 2026-12-02
 
 - Exclude `target` (Cargo's build output) from file backups by default, next to `vendor` and `node_modules`.

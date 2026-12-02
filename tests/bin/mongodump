@@ -1,0 +1,8 @@
+#!/bin/sh
+# A stand-in for mongodump: prints its arguments and the contents of its `--config` file.
+echo "args: $*"
+for argument in "$@"; do
+  case "$argument" in
+    --config=*) cat "${argument#--config=}" ;;
+  esac
+done

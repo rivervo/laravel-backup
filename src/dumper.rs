@@ -670,8 +670,19 @@ impl DbDumper {
             }
             DumperKind::MongoDb => {
                 self.guard_against_incomplete_credentials()?;
-                let command = self.mongodb_dump_command(&dump_file_text);
-                self.process(command).run().await?
+                // The password goes in a `--config` file, as MySQL's and PostgreSQL's do, rather
+                // than on the command line, where other users could read it in `ps`.
+                if php_truthy(&self.password) {
+                    let credentials = temporary_file(&self.mongodb_credentials())?;
+                    let path = credentials.path().to_string_lossy().into_owned();
+                    let command = self.mongodb_command(&dump_file_text, Some(&path));
+                    let result = self.process(command).run().await?;
+                    drop(credentials);
+                    result
+                } else {
+                    let command = self.mongodb_command(&dump_file_text, None);
+                    self.process(command).run().await?
+                }
             }
         };
 
@@ -931,8 +942,25 @@ impl DbDumper {
         contents.join("\n")
     }
 
-    /// The `mongodump` command line: `MongoDb::getDumpCommand()`.
+    /// The `mongodump` command line: `MongoDb::getDumpCommand()`, with the password on the
+    /// command line as db-dumper puts it. [`dump_to_file`](Self::dump_to_file) passes the
+    /// password in a `--config` file instead.
     pub fn mongodb_dump_command(&self, dump_file: &str) -> String {
+        self.mongodb_command(dump_file, None)
+    }
+
+    /// The `mongodump` `--config` file with the password, in YAML.
+    pub fn mongodb_credentials(&self) -> String {
+        let password = self
+            .password
+            .replace('\\', "\\\\")
+            .replace('"', "\\\"")
+            .replace('\n', "\\n");
+        format!("password: \"{password}\"\n")
+    }
+
+    /// The `mongodump` command line. With `config_file`, the password is read from that file.
+    fn mongodb_command(&self, dump_file: &str, config_file: Option<&str>) -> String {
         let quote = quote();
         let mut command = vec![
             format!("{quote}{}mongodump{quote}", self.dump_binary_path),
@@ -943,8 +971,12 @@ impl DbDumper {
         if php_truthy(&self.user_name) {
             command.push(format!("--username {quote}{}{quote}", self.user_name));
         }
-        if php_truthy(&self.password) {
-            command.push(format!("--password {quote}{}{quote}", self.password));
+        match config_file {
+            Some(config_file) => command.push(format!("--config=\"{config_file}\"")),
+            None if php_truthy(&self.password) => {
+                command.push(format!("--password {quote}{}{quote}", self.password));
+            }
+            None => {}
         }
         command.push(format!("--host {}", self.host));
         command.push(format!("--port {}", self.port));
@@ -1186,6 +1218,21 @@ mod tests {
             dumper.mongodb_dump_command("dbname.gz"),
             "'mongodump' --db dbname --archive --username 'username' --password 'password' --host localhost --port 27017 --collection mycollection --authenticationDatabase admin > \"dbname.gz\""
         );
+    }
+
+    #[test]
+    fn the_mongodb_password_is_kept_off_the_command_line() {
+        let dumper = DbDumper::mongodb()
+            .set_db_name("dbname")
+            .set_user_name("username")
+            .set_password("pa\"ss\\word");
+        let command = dumper.mongodb_command("dbname.gz", Some("credentials.yaml"));
+        assert_eq!(
+            command,
+            "'mongodump' --db dbname --archive --username 'username' --config=\"credentials.yaml\" --host localhost --port 27017 > \"dbname.gz\""
+        );
+        assert!(!command.contains("pa\"ss"));
+        assert_eq!(dumper.mongodb_credentials(), "password: \"pa\\\"ss\\\\word\"\n");
     }
 
     #[test]
