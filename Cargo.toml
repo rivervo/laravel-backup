@@ -1,6 +1,6 @@
 [package]
 name = "laravel-backup"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -21,7 +21,7 @@ postgres = ["laravel-rust/database-postgres"]
 mysql = ["laravel-rust/database-mysql"]
 
 [dependencies]
-laravel-rust = { version = "0.1.4", default-features = false, features = ["database"] }
+laravel-rust = { version = "0.2", default-features = false, features = ["database"] }
 futures-util = "0.3"
 glob = "0.3"
 percent-encoding = "2"
@@ -35,7 +35,7 @@ url = "2"
 zip = { version = "9.9", default-features = false, features = ["aes-crypto", "bzip2", "deflate-flate2-zlib-rs", "xz", "zstd"] }
 
 [dev-dependencies]
-laravel-rust = { version = "0.1.4", default-features = false, features = ["database", "database-sqlite", "minijinja"] }
+laravel-rust = { version = "0.2", default-features = false, features = ["database", "database-sqlite", "minijinja"] }
 
 [package.metadata.docs.rs]
 features = ["sqlite"]

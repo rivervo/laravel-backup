@@ -20,7 +20,7 @@ laravel backup:run
 - [Events](#events)
 - [Testing](#testing)
 - [Differences from the PHP package](#differences-from-the-php-package)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## Installation
@@ -199,9 +199,9 @@ The tests use local disks in `tests/temp` and a stand-in `sqlite3` script in `te
 - **`DumpingDatabase`** carries a copy of the dumper, so a listener can't change it before the dump.
 - Not ported: the deprecated `EncryptBackupArchive` listener (encryption happens while zipping, as in 10.5.1), the disks' `backup_options` (Laravel Rust's disks have no write options), and the faster S3 listing with sizes (`createFromListing`).
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
-Everything in 10.5.1 is ported, with the differences above. Owner decisions that may change it in 0.2: excluding `target` by default, a named log channel, translations, and swappable notification classes.
+Everything in 10.5.1 is ported, with the differences above. Owner decisions that may change it in a later release: excluding `target` by default, a named log channel, translations, and swappable notification classes.
 
 ## License
 
