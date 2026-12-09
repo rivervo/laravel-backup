@@ -211,7 +211,7 @@ impl DbDumperFactory {
     }
 }
 
-/// The connection's URL. Connections set up with `SQLx`'s typed options have no URL to read.
+/// The connection's URL. Connections set up with typed options (`PostgresOptions` and the like) have no URL to read.
 fn source_url(connection: &ConnectionConfig) -> Option<String> {
     match &connection.source {
         Source::Url(url) => Some(url.clone()),
