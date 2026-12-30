@@ -4,6 +4,11 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.6.0 — 2026-12-30
+
+- Requires laravel-rust 0.7 (`laravel-rust = "0.7"`). There is no release of this crate for laravel-rust 0.6; it moves straight from laravel-rust 0.5 to 0.7. The crate uses none of the APIs 0.6 and 0.7 changed (it reads the disks from your filesystem configuration and builds no `S3Disk` itself), so there are no code changes. Applications follow the [laravel-rust upgrade guide](https://github.com/laravel/rust-framework/blob/v0.7.0/docs/upgrade.md).
+- Dependencies: thiserror 2.0.27, tokio 1.55.1 (lockfile).
+
 ## 0.5.0 — 2026-12-24
 
 - Requires laravel-rust 0.5 (`laravel-rust = "0.5"`). No code changes: the crate uses none of the APIs 0.5 changed; see the [laravel-rust upgrade guide](https://github.com/laravel/rust-framework/blob/v0.5.0/docs/upgrade.md) for the application side.
